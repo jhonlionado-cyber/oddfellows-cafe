@@ -150,8 +150,15 @@ function nzNow_() {
 
 /* ---------------- storage ---------------- */
 
+function spreadsheet_() {
+  // Script created from the Sheet (Extensions → Apps Script): uses that Sheet automatically.
+  // Standalone script: set the SHEET_ID script property to the Sheet's id (the long code in its URL).
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = spreadsheet_();
   var sh = ss.getSheetByName(CFG.SHEET);
   if (!sh) {
     sh = ss.insertSheet(CFG.SHEET);

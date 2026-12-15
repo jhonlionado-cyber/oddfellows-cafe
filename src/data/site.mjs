@@ -30,7 +30,7 @@ export const site = {
     // URL of the deployed Google Apps Script web app (see BOOKING-SETUP.md).
     // Leave empty to show the email/phone fallback instead of the form.
     // May also be supplied at build time with the BOOKING_ENDPOINT environment variable.
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbylBx7kvEBEMyLcbFVMBp6dayymFQLmXmkGQEwDNo9mLl826NMuAZdZKAJP8BkB93Rd/exec',
     groupThreshold: 4, // parties larger than this need notice (café policy: "over 4 people")
     groupNoticeHours: 24, // … at least this many hours ahead (café policy)
     minLeadMinutes: 60, // any online request must be at least this far in the future
