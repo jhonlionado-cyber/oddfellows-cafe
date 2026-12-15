@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const pages = { '/': 'index.html', '/menu/': 'menu/index.html', '/404.html': '404.html' };
+const pages = { '/': 'index.html', '/menu/': 'menu/index.html', '/book/': 'book/index.html', '/404.html': '404.html' };
 const problems = [];
 const exists = (p) => access(p).then(() => true, () => false);
 

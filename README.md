@@ -46,5 +46,5 @@ buttons use a slightly deeper `#A25C3C` so white text passes WCAG AA. Headlines 
 6. **Photography:** only three real photos + the logo exist (café counter, latte pour, eggs benedict). The gallery reuses
    them as different crops. Food cards for the other dishes are typographic until photos exist — add an `image` to the item
    in `src/data/menu.mjs`. No AI imagery was used, so nothing misrepresents the premises or the dishes.
-7. **Booking:** the café only takes email bookings for groups over 4, so "Book a table (5+)" opens a pre-filled email. There is no online booking system.
+7. **Booking:** `/book/` is an online booking *request* form (not live availability). Each request is saved to a Google Sheet and alerts Telegram — see [BOOKING-SETUP.md](BOOKING-SETUP.md). Until `BOOKING_ENDPOINT` is set, the page shows an email/phone fallback. Please confirm: the café's earlier policy was email-only for groups over 4, so check that staff are happy to receive requests this way, that groups over 4 need 24 hours' notice, and the 12-guest online maximum.
 8. The Wi‑Fi password on the PDF is deliberately **not** published.

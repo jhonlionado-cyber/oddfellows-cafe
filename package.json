@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "images": "node scripts/images.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "test:booking": "node scripts/test-booking.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5.3.1",

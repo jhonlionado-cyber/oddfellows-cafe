@@ -11,6 +11,10 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
+      # URL of the Google Apps Script web app that records bookings (see BOOKING-SETUP.md).
+      # Set it in the Render dashboard → Environment. Empty = /book/ shows the email/phone fallback.
+      - key: BOOKING_ENDPOINT
+        sync: false
     headers:
       # Hashed build assets never change → cache for a year
       - path: /assets/*
@@ -25,6 +29,9 @@ services:
         name: Cache-Control
         value: public, max-age=0, must-revalidate
       - path: /menu/*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /book/*
         name: Cache-Control
         value: public, max-age=0, must-revalidate
       # Security headers on every response

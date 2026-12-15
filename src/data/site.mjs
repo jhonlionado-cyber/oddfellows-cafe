@@ -27,7 +27,18 @@ export const site = {
   kitchen: { label: 'Kitchen', text: 'Monday – Friday, 7:30am – 2:00pm' },
 
   booking: {
-    // Verbatim policy from the live site. There is no online booking system.
+    // URL of the deployed Google Apps Script web app (see BOOKING-SETUP.md).
+    // Leave empty to show the email/phone fallback instead of the form.
+    // May also be supplied at build time with the BOOKING_ENDPOINT environment variable.
+    endpoint: '',
+    groupThreshold: 4, // parties larger than this need notice (café policy: "over 4 people")
+    groupNoticeHours: 24, // … at least this many hours ahead (café policy)
+    minLeadMinutes: 60, // any online request must be at least this far in the future
+    slotMinutes: 30, // time choices every 30 minutes
+    lastSlotBeforeCloseMinutes: 30, // latest time offered = closing time minus this
+    advanceDays: 90, // how far ahead people can book
+    maxOnlineParty: 12, // larger groups are asked to call
+    // Original policy from the live site (kept as the fallback wording).
     policy: 'For bookings over 4 people, please email us at least 24 hours before your booking request. Otherwise, turn up and find yourself a table.',
     mailto: 'mailto:info@oddfellowscafe.co.nz?subject=Table%20booking%20request&body=Hi%20Oddfellows%2C%0A%0ADate%3A%20%0ATime%3A%20%0ANumber%20of%20people%3A%20%0AName%3A%20%0APhone%3A%20',
   },

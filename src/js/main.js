@@ -8,6 +8,11 @@ initToday();
 initMenuNav();
 initLightbox();
 
+// Booking form code (and its rules) only loads on /book/.
+if (document.querySelector('[data-booking-form]')) {
+  import('./booking.js').then((m) => m.initBooking());
+}
+
 const root = document.documentElement;
 if (root.classList.contains('js-motion')) {
   // GSAP is loaded only when motion is allowed, so reduced-motion visitors never download it.

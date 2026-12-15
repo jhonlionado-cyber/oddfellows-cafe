@@ -55,6 +55,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         menu: resolve(__dirname, 'menu/index.html'),
+        book: resolve(__dirname, 'book/index.html'),
         notfound: resolve(__dirname, '404.html'),
       },
     },
