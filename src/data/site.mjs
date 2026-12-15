@@ -17,6 +17,8 @@ export const site = {
   },
   // From the café's printed Winter 2026 menu (Instagram: @oddfellows.cafe)
   instagram: { handle: '@oddfellows.cafe', url: 'https://www.instagram.com/oddfellows.cafe/' },
+  // Facebook page supplied by the café owner.
+  facebook: { handle: 'oddfellows.cafe.chch', url: 'https://www.facebook.com/oddfellows.cafe.chch' },
 
   // dow: 0 = Sunday … 6 = Saturday. Minutes after midnight, Pacific/Auckland.
   hours: [

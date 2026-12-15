@@ -29,3 +29,38 @@ export function initMenuNav() {
   );
   sections.forEach((s) => io.observe(s));
 }
+
+// Menu page: filter dishes by dietary need (GF / DF / V / VG). Dishes list what they can be made as ("on request").
+export function initMenuFilter() {
+  const root = document.querySelector('[data-mfilter]');
+  if (!root) return;
+  const btns = [...root.querySelectorAll('[data-filter]')];
+  const clear = root.querySelector('[data-filter-clear]');
+  const status = root.querySelector('[data-filter-status]');
+  const dishes = [...document.querySelectorAll('.dish')];
+  const secs = [...document.querySelectorAll('[data-menu-section]')];
+  const chips = [...document.querySelectorAll('[data-chip]')];
+  const dishSecs = secs.filter((s) => s.querySelector('.dish'));
+  const apply = () => {
+    const on = btns.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.filter);
+    let shown = 0;
+    dishes.forEach((d) => {
+      const tags = (d.dataset.tags || '').split(' ');
+      // "VG" implies it can be made vegetarian too
+      const ok = on.every((f) => tags.includes(f) || (f === 'V' && tags.includes('VG')));
+      d.hidden = !ok;
+      if (ok) shown++;
+    });
+    secs.forEach((s) => {
+      const isDish = dishSecs.includes(s);
+      const any = !isDish || !on.length || [...s.querySelectorAll('.dish')].some((d) => !d.hidden);
+      s.hidden = !any;
+      const c = chips.find((x) => x.dataset.chip === s.id);
+      if (c) c.parentElement.classList.toggle('mchip-hidden', !any);
+    });
+    clear.hidden = !on.length;
+    status.textContent = on.length ? `${shown} dish${shown === 1 ? '' : 'es'} can be made ${on.join(' + ')}. Drinks, sides and take-home items are not filtered.` : '';
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); apply(); }));
+  clear.addEventListener('click', () => { btns.forEach((b) => b.setAttribute('aria-pressed', 'false')); apply(); });
+}

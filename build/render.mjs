@@ -1,7 +1,7 @@
 // Build-time HTML rendering for shared components, the full menu and JSON-LD.
 // Used by the Vite plugin in vite.config.js to replace <!--@name--> tokens.
 import { site, nav, directionsUrl } from '../src/data/site.mjs';
-import { menu, dietaryLegend, menuNotes, signatureNames, boardDrinks } from '../src/data/menu.mjs';
+import { menu, winterMenu, dietaryLegend, menuNotes, signatureNames, boardDrinks } from '../src/data/menu.mjs';
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -23,6 +23,10 @@ export const sprite = `
     </symbol>
   </defs>
 </svg>`;
+
+const icoFb = `<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.6v3.3h2.8V22h3.1z"/></svg>`;
+const icoIg = `<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>`;
+const socialLinks = (cls = '') => `<a class="${cls}" href="${site.facebook.url}" target="_blank" rel="noopener">${icoFb}<span>Facebook</span></a><a class="${cls}" href="${site.instagram.url}" target="_blank" rel="noopener">${icoIg}<span>Instagram</span></a>`;
 
 /* ---------- header / mobile menu ---------- */
 export function header(ctx) {
@@ -57,6 +61,7 @@ export function header(ctx) {
       <a class="btn btn--light" href="/book/">Book a table ${arrow}</a>
       <a class="btn btn--ghost-light" href="tel:${site.phone.tel}">Call us</a>
     </div>
+    <p class="mmenu__social">${socialLinks('social-link')}</p>
   </div>
 </div>`;
 }
@@ -99,7 +104,7 @@ export function footer() {
         <h2 class="footer__h">Say hello</h2>
         <p><a class="u-link" href="tel:${site.phone.tel}">${esc(site.phone.display)}</a></p>
         <p><a class="u-link" href="mailto:${site.email}">${esc(site.email)}</a></p>
-        <p><a class="u-link" href="${site.instagram.url}" target="_blank" rel="noopener">Instagram ${esc(site.instagram.handle)}</a></p>
+        <p class="footer__social">${socialLinks('social-link')}</p>
       </div>
     </div>
     <div class="footer__base">
@@ -173,7 +178,7 @@ function dishes(cat) {
       const extras = d.extras
         ? `<ul class="extras">${d.extras.map((e) => `<li><span>${esc(e.label)}</span>${plus(e.price)}</li>`).join('')}</ul>`
         : '';
-      return `<article class="dish">
+      return `<article class="dish" data-tags="${esc((d.tags || []).join(' '))}">
   <header class="dish__head"><h3 class="dish__name">${esc(d.name)}${d.note ? ` <small>(${esc(d.note)})</small>` : ''}</h3>${price(d.price)}</header>
   <p class="dish__desc">${esc(d.desc)}</p>${tagList(d.tags)}${extras}
 </article>`;
@@ -217,22 +222,20 @@ function extras(cat) {
 
 export function fullMenu() {
   const body = { dishes, table, groups, extras };
-  return menu
-    .map(
-      (cat, i) => `<section class="msec" id="${cat.id}" data-menu-section aria-labelledby="h-${cat.id}">
+  const sec = (cat, i, extra = '') => `<section class="msec${cat.id === 'winter' ? ' msec--winter' : ''}" id="${cat.id}" data-menu-section aria-labelledby="h-${cat.id}">
   <div class="msec__title">
     <span class="msec__n">${String(i + 1).padStart(2, '0')}</span>
     <h2 id="h-${cat.id}" class="msec__h">${esc(cat.name)}</h2>
     <p class="msec__k">${esc(cat.kicker)}</p>
   </div>
-  <div class="msec__body">${body[cat.kind](cat)}</div>
-</section>`
-    )
-    .join('');
+  <div class="msec__body">${extra}${body[cat.kind](cat)}</div>
+</section>`;
+  const main = menu.map((cat, i) => sec(cat, i)).join('');
+  const winter = sec(winterMenu, menu.length, `<p class="msec__intro">${esc(winterMenu.intro)}</p>`);
+  return main + winter;
 }
-
 export function menuChips() {
-  return menu.map((c) => `<li><a href="#${c.id}" data-chip="${c.id}">${esc(c.name)}</a></li>`).join('');
+  return [...menu, winterMenu].map((c) => `<li><a href="#${c.id}" data-chip="${c.id}">${esc(c.id === 'winter' ? 'Winter menu' : c.name)}</a></li>`).join('');
 }
 
 export function menuLegend() {
@@ -240,6 +243,43 @@ export function menuLegend() {
     .map((k) => `<li><b>${k}</b> ${esc(dietaryLegend[k].replace(' on request', ''))} <i>on request</i></li>`)
     .join('');
   return `<ul class="legend">${items}</ul><p class="legend__note">${menuNotes.map(esc).join(' ')}</p>`;
+}
+
+export function menuFilter() {
+  const btn = (k, label) => `<button class="mfilter__btn" type="button" aria-pressed="false" data-filter="${k}"><b>${k}</b><span>${esc(label)}</span></button>`;
+  return `<div class="mfilter" data-mfilter role="group" aria-label="Filter the menu by dietary need">
+  <p class="mfilter__label">Show dishes that can be made</p>
+  <div class="mfilter__row">${btn('GF', 'Gluten free')}${btn('DF', 'Dairy free')}${btn('V', 'Vegetarian')}${btn('VG', 'Vegan')}<button class="mfilter__clear" type="button" data-filter-clear hidden>Clear</button></div>
+  <p class="mfilter__status" data-filter-status role="status" aria-live="polite"></p>
+</div>`;
+}
+
+export function visitSocial() {
+  return `<span class="visit__social-l">Follow us</span>${socialLinks('social-link')}`;
+}
+
+export function social() {
+  return `<section class="follow" aria-labelledby="follow-title">
+  <div class="container follow__in">
+    <div class="follow__text" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__n">07</span> Follow along</p>
+      <h2 class="display" id="follow-title" data-lines>Keep up with <em>Oddfellows.</em></h2>
+      <p class="follow__p">Photos, news and what’s happening at the café — find us on Facebook and Instagram.</p>
+    </div>
+    <div class="follow__cards" data-reveal>
+      <a class="fcard" href="${site.facebook.url}" target="_blank" rel="noopener">
+        <span class="fcard__ico">${icoFb}</span>
+        <span class="fcard__t">Facebook<small>/${esc(site.facebook.handle)}</small></span>
+        <span class="fcard__go" aria-hidden="true">${arrow}</span>
+      </a>
+      <a class="fcard" href="${site.instagram.url}" target="_blank" rel="noopener">
+        <span class="fcard__ico">${icoIg}</span>
+        <span class="fcard__t">Instagram<small>${esc(site.instagram.handle)}</small></span>
+        <span class="fcard__go" aria-hidden="true">${arrow}</span>
+      </a>
+    </div>
+  </div>
+</section>`;
 }
 
 /* ---------- booking ---------- */
@@ -341,7 +381,7 @@ export function jsonLd(ctx) {
       opens: h.opens,
       closes: h.closes,
     })),
-    sameAs: [site.instagram.url],
+    sameAs: [site.facebook.url, site.instagram.url],
     hasMap: directionsUrl.replace('dir/?api=1&destination=', 'search/?api=1&query='),
   };
   const data = [cafe];
@@ -358,4 +398,4 @@ export function jsonLd(ctx) {
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
-export const components = { header, footer, hours, signature, board, fullMenu, menuChips, menuLegend, jsonLd, bookingForm, bookingAside };
+export const components = { header, footer, hours, signature, board, fullMenu, menuChips, menuLegend, jsonLd, bookingForm, bookingAside, menuFilter, social, visitSocial };

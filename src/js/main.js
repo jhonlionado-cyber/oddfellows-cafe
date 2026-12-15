@@ -1,11 +1,12 @@
 import { initNav } from './nav.js';
 import { initToday } from './today.js';
-import { initMenuNav } from './menu.js';
+import { initMenuNav, initMenuFilter } from './menu.js';
 import { initLightbox } from './lightbox.js';
 
 initNav();
 initToday();
 initMenuNav();
+initMenuFilter();
 initLightbox();
 
 // Booking form code (and its rules) only loads on /book/.

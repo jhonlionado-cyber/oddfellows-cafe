@@ -90,7 +90,7 @@ export const menu = [
       { name: 'Matcha Latte', prices: [7.5, 7.5] },
       { name: 'Single Origin Plunger', prices: [7.5, 7.5] },
     ],
-    footnote: [{ label: 'Extra shot, oat, soy, almond, coconut, decaf', price: 1.0 }],
+    footnote: [{ label: 'Extra shot, oat, soy, almond, coconut, cream, decaf', price: 1.0 }], // "cream" is from the printed Winter menu
   },
   {
     id: 'hot',
@@ -165,6 +165,36 @@ export const menu = [
     ],
   },
 ];
+
+// The café's printed Winter 2026 menu (Oddfellows_Winter_2026_Menu_v4.pdf), food page — transcribed as printed,
+// including its own prices. Several dishes and prices differ from the current menu above, so this is shown as
+// its own clearly-labelled section. Drinks, sides & extras and Take Home are identical to the sections above.
+export const winterMenu = {
+  id: 'winter',
+  name: 'Winter 2026 menu',
+  kicker: 'Our printed winter menu',
+  intro: 'This is our printed Winter 2026 menu. We change dishes and prices with the seasons — the sections above are what we are serving now. If you are unsure, just ask us. Drinks, sides and extras are the same as above.',
+  kind: 'dishes',
+  source: 'pdf',
+  items: [
+    { name: 'Granola', price: 17.9, tags: ['VG', 'GF', 'DF', 'V'], desc: 'Coconut flakes, nuts, superseeds and ginger, black doris plum or freshly sliced banana, coconut yoghurt and oat milk.' },
+    { name: 'Porridge', price: 17.9, tags: ['VG', 'DF', 'V'], desc: 'With black doris plum or freshly sliced banana, brown sugar and cream.' },
+    { name: 'Eggs your way', price: 14.9, tags: ['GF', 'DF', 'V'], desc: 'Free range eggs (2x poached, scrambled or fried) on a piece of either multigrain sourdough, brioche white loaf or gluten free toast.', extras: [{ label: 'Add bacon', price: 7.5 }] },
+    { name: 'Eggs benedict', price: 19.9, tags: ['GF', 'DF', 'V'], desc: 'Free range poached eggs with house-made rosemary potato hash, baby spinach and hollandaise.', extras: [{ label: 'Add bacon / mushroom / pulled pork', price: 7.9 }, { label: 'Add hot smoked Akaroa salmon', price: 9.9 }] },
+    { name: 'Cinnamon French toast', price: 25.0, tags: ['GF', 'DF', 'V'], desc: 'With either black doris plum or freshly sliced banana, coconut yoghurt and maple syrup.', extras: [{ label: 'Add bacon', price: 7.5 }, { label: 'Add ice cream', price: 3.0 }] },
+    { name: 'Portobello mushrooms', price: 21.0, tags: ['VG', 'GF', 'DF', 'V'], desc: 'Served on multigrain sourdough toast with fresh thyme and lemon.' },
+    { name: 'Oddfellows big breakfast', price: 32.0, tags: ['GF', 'DF'], desc: 'Bacon, free range eggs (2x poached, scrambled or fried) with Italian sausage, portobello mushrooms, baby spinach, house-made rosemary potato hash, house relish, hollandaise and multigrain sourdough toast.' },
+    { name: 'Vegetarian delight', price: 21.9, tags: ['GF', 'DF', 'V'], desc: 'House-made rosemary potato hash served with a free range poached egg, fresh sliced tomato and avocado with a side of hollandaise.' },
+    { name: 'Toasted bagel', price: 12.0, tags: [], desc: 'Plain bagel served with pesto and cream cheese.', extras: [{ label: 'Add bacon / fresh sliced tomato / avocado (market availability)', price: 7.9 }, { label: 'Add hot smoked Akaroa salmon', price: 9.9 }] },
+    { name: 'Breakfast butty', price: 19.0, tags: ['GF'], desc: 'Fried egg and bacon with house-made relish and aioli on toasted brioche white loaf.' },
+    { name: 'BLT', price: 19.0, tags: ['GF'], desc: 'Bacon, lettuce, tomato and aioli on toasted brioche bun.', extras: [{ label: 'Add fried egg', price: 4.0 }, { label: 'Add avocado (market availability)', price: 7.5 }] },
+    { name: 'Pulled pork burger', price: 19.5, tags: ['GF'], desc: 'Fresh apple slaw and aioli on toasted brioche bun.' },
+    { name: 'Fish dish', note: 'market availability', price: 32.0, tags: [], desc: 'See board for the daily Oddfellows fish special.' },
+    { name: 'Caesar summer salad', price: 32.0, tags: [], desc: 'Served with chicken, bacon, lettuce, croutons, and parmesan.', extras: [{ label: 'Add poached egg', price: 4.0 }] },
+    { name: 'Kids French toast', note: 'for under 12s only', price: 12.5, tags: ['GF'], desc: 'Served with cream and maple syrup.', extras: [{ label: 'Add bacon', price: 7.5 }, { label: 'Add ice cream', price: 3.0 }] },
+    { name: 'Kids egg', note: 'for under 12s only', price: 12.5, tags: ['GF'], desc: 'A fried egg served on a piece of brioche white loaf.', extras: [{ label: 'Add bacon', price: 7.5 }] },
+  ],
+};
 
 // Selected "signature" plates for the home page — all real items, real prices (see `menu`).
 export const signatureNames = ['Eggs benedict', 'Oddfellows big breakfast', 'French toast', 'Pulled pork burger'];

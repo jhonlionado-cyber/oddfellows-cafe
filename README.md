@@ -48,3 +48,9 @@ buttons use a slightly deeper `#A25C3C` so white text passes WCAG AA. Headlines 
    in `src/data/menu.mjs`. No AI imagery was used, so nothing misrepresents the premises or the dishes.
 7. **Booking:** `/book/` is an online booking *request* form (not live availability). Each request is saved to a Google Sheet and alerts Telegram — see [BOOKING-SETUP.md](BOOKING-SETUP.md). Until `BOOKING_ENDPOINT` is set, the page shows an email/phone fallback. Please confirm: the café's earlier policy was email-only for groups over 4, so check that staff are happy to receive requests this way, that groups over 4 need 24 hours' notice, and the 12-guest online maximum.
 8. The Wi‑Fi password on the PDF is deliberately **not** published.
+
+## Added: Facebook link, Winter 2026 menu, menu filter
+
+- Facebook (`oddfellows.cafe.chch`) and Instagram links: header menu, footer, Visit section and a "Follow along" band (`site.facebook` in `src/data/site.mjs`).
+- `/menu/` now ends with a **Winter 2026 menu** section transcribed from the café's printed PDF (`winterMenu` in `src/data/menu.mjs`). Several dishes and prices differ from the live site (e.g. Granola 17.90 vs 18.00, Pulled pork burger 19.50 vs 21.00), so it is labelled as the printed menu. **Café to confirm which prices are current.** The PDF itself is gitignored because it contains the Wi-Fi password.
+- Dietary filter (GF / DF / V / VG) on the menu page and a photo band under the menu heading.
